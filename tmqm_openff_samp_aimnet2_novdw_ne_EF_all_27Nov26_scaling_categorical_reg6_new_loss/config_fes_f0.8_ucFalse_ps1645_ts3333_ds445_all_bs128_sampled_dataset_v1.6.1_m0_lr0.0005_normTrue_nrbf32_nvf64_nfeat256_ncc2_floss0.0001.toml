@@ -24,7 +24,7 @@ spin_multiplicity="per_system_spin_multiplicity"
 
 [potential]
 potential_name = "AimNet2"
-potential_seed = 1345
+potential_seed = 1645
 
 [potential.core_parameter]
 number_of_radial_basis_functions = 32
@@ -47,7 +47,7 @@ properties_to_featurize = ['atomic_number', 'per_system_spin_multiplicity_one_ho
 
 [potential.core_parameter.featurization.atomic_number]
 maximum_atomic_number = 101
-number_of_per_atom_features = 192
+number_of_per_atom_features = 256
 
 [potential.core_parameter.featurization.per_system_spin_multiplicity_one_hot]
 min_sm = 1
@@ -78,8 +78,8 @@ contributions = ['per_system_electrostatic_energy']
 
 [runtime]
 save_dir = "lightning_logs"
-experiment_name = "tmqm_openff_fes_f0.8_ucFalse_ps1345_ts2222_ds435_all_bs128_sampled_dataset_v1.6.1_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat192_ncc2_floss1e-05"
-local_cache_dir = "./cache_fes_f0.8_ucFalse_ps1345_ts2222_ds435_all_bs128_sampled_dataset_v1.6.1_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat192_ncc2_floss1e-05"
+experiment_name = "tmqm_openff_fes_f0.8_ucFalse_ps1645_ts3333_ds445_all_bs128_sampled_dataset_v1.6.1_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat256_ncc2_floss0.0001"
+local_cache_dir = "./cache_fes_f0.8_ucFalse_ps1645_ts3333_ds445_all_bs128_sampled_dataset_v1.6.1_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat256_ncc2_floss0.0001"
 accelerator = "gpu"
 number_of_nodes = 1
 devices = [0]                                        #[0,1,2,3]
@@ -105,12 +105,12 @@ gradient_clip_val = 5
 logger_name = "wandb"
 [training.experiment_logger.wandb_configuration]
 save_dir = "logs"
-project = "tmqm_openff_sampled_aimnet2_EF_27Nov26_1hot_reg5_new_loss"
+project = "tmqm_openff_sampled_aimnet2_EF_27Nov26_1hot_reg6_new_loss"
 group = "tmqm_openff_aimnet2_all"
 log_model = true
 job_type = "benchmarking"
-tags = ['tmqm_openff', 'aimnet2', 'sampled_dataset_v1.6.1', 'f_loss: 1e-05', 'normalize: True', 'lr: 0.0005', 'n_rbf: 32', 'n_vf: 64', 'n_feat: 192', 'n_cc: 2', 'all']
-notes = "fes_f0.8_ucFalse_ps1345_ts2222_ds435_all_bs128_sampled_dataset_v1.6.1_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat192_ncc2_floss1e-05; training of aimnet2 on tmqm_openff with version sampled_dataset_v1.6.1"
+tags = ['tmqm_openff', 'aimnet2', 'sampled_dataset_v1.6.1', 'f_loss: 0.0001', 'normalize: True', 'lr: 0.0005', 'n_rbf: 32', 'n_vf: 64', 'n_feat: 256', 'n_cc: 2', 'all']
+notes = "fes_f0.8_ucFalse_ps1645_ts3333_ds445_all_bs128_sampled_dataset_v1.6.1_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat256_ncc2_floss0.0001; training of aimnet2 on tmqm_openff with version sampled_dataset_v1.6.1"
 # ------------------------------------------------------------ #
 [training.optimizer]
 optimizer_name = "AdamW"
@@ -126,11 +126,11 @@ frequency = 1
 mode = "min"
 monitor = "val/total_loss/rmse"
 factor = 0.5
-patience = 5
-cooldown = 5
-min_lr = 1e-6
-threshold = 0.01
-threshold_mode = "abs"
+patience = 15
+cooldown = 2
+min_lr = 1e-8
+threshold = 0.001
+threshold_mode = "rel"
 interval = "epoch"
 # ------------------------------------------------------------ #
 [training.loss_parameter]
@@ -141,10 +141,10 @@ per_system_energy = 0
 per_system_energy_normalized = 1
 per_system_dipole_moment = 0
 per_atom_charge = 1000
-per_atom_force = 1e-05
+per_atom_force = 0.0001
 # ------------------------------------------------------------ #
 #[training.loss_parameter.target_weight]
-#per_atom_force = 1e-05
+#per_atom_force = 0.0001
 
 #[training.loss_parameter.mixing_steps]
 #per_atom_force= 0.00001
@@ -153,13 +153,13 @@ per_atom_force = 1e-05
 [training.early_stopping]
 verbose = true
 min_delta = 0.01
-patience = 7
+patience = 50
 # ------------------------------------------------------------ #
 [training.splitting_strategy]
 name = "random_record_splitting_strategy"
 data_split = [0.8, 0.1, 0.1]
-seed = 435
-test_seed = 2222
+seed = 445
+test_seed = 3333
 enforce_sum_to_unity = false
 
 # ------------------------------------------------------------ #

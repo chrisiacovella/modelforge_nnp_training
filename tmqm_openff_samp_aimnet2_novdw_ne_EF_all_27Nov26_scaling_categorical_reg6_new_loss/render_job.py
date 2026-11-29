@@ -50,7 +50,7 @@ if __name__ == "__main__":
 
     for version_select in versions:
         for training_fraction in [0.8]:
-            for force_loss in [0.00001]:
+            for force_loss in [0.0001, 0.00005]:
                 for per_atom_charge_weight in [1000]:
                     for per_system_dipole_moment_weight in [0]:
                         for update_embedding_with_charge_channels in [False]:
@@ -90,7 +90,7 @@ if __name__ == "__main__":
                                                                 "dataset_splitting_seed": dataset_set,
                                                                 "test_splitting_seed": test_splitting_seed,
                                                                 "data_split_fraction": training_fraction,
-                                                                "project": "tmqm_openff_sampled_aimnet2_EF_27Nov26_1hot_reg5_new_loss",
+                                                                "project": "tmqm_openff_sampled_aimnet2_EF_27Nov26_1hot_reg6_new_loss",
                                                                 "per_atom_force_loss_weight": force_loss,
                                                                 "per_system_dipole_moment_weight": per_system_dipole_moment_weight,
                                                                 "per_atom_charge_weight": per_atom_charge_weight,
