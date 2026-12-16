@@ -30,5 +30,5 @@ micromamba activate modelforge
 # Execute the python command
 cd $SLURM_SUBMIT_DIR
 pwd
-echo "python /data1/choderaj/iacovec/modelforge/scripts/perform_training.py --condensed_config_path r1_config_fes_f0.8_e1_ucFalse_ps1645_ts3333_ds445_all_bs128_full_dataset_v1.6_c_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat192_ncc2_floss0.0001.toml--accelerator 'gpu' --device [0]"
-srun python /data1/choderaj/iacovec/modelforge/scripts/perform_training.py --condensed_config_path r1_config_fes_f0.8_e1_ucFalse_ps1645_ts3333_ds445_all_bs128_full_dataset_v1.6_c_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat192_ncc2_floss0.0001.toml--accelerator 'gpu' --device [0]
+echo "python /data1/choderaj/iacovec/modelforge/scripts/perform_training.py --condensed_config_path r1_config_fes_f0.8_e1_ucFalse_ps1645_ts3333_ds445_all_bs128_full_dataset_v1.6_c_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat192_ncc2_floss0.0001.toml --accelerator 'gpu' --device [0]"
+srun python /data1/choderaj/iacovec/modelforge/scripts/perform_training.py --condensed_config_path r1_config_fes_f0.8_e1_ucFalse_ps1645_ts3333_ds445_all_bs128_full_dataset_v1.6_c_m0_lr0.0005_normTrue_nrbf32_nvf64_nfeat192_ncc2_floss0.0001.toml --accelerator 'gpu' --device [0]

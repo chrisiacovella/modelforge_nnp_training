@@ -90,7 +90,7 @@ for experiment_name in projects_aggregation.keys():
 
         python_cmd = (
             f"python /data1/choderaj/iacovec/modelforge/scripts/perform_training.py "
-            f"--condensed_config_path {output_file}"
+            f"--condensed_config_path {output_file} "
             f"--accelerator 'gpu' --device [0]"
         )
         #
